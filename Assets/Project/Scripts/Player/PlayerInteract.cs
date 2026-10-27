@@ -21,7 +21,7 @@ public class PlayerInteract : MonoBehaviour
         interactText.text = "";
 
         // 毎フレームレイを飛ばして、インタラクト可能なものを見ているかチェック
-        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
+        Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
         if(Physics.Raycast(ray, out RaycastHit hit, interactRange))
         {
             // 共通の親クラス「IInteractable」がついているかチェックする
