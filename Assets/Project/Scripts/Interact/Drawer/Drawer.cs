@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class BaseDrawer : MonoBehaviour, IInteractable
+public class Drawer : MonoBehaviour, IInteractable
 {
     [Header("ˆø‚«o‚·•û‹ë‚Æ‹——£")]
     [SerializeField] private Vector3 openOffset = new Vector3(0, 0, 0.4f);  // ŠJ‚­‚Æ‚«‚É“®‚­—Ê

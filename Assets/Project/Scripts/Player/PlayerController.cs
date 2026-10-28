@@ -6,11 +6,20 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     private CharacterController characterController;
     private Vector2 moveInput;
-    private bool isRunningInput;
+    private bool isCrouch;
 
     [Header("移動設定")]
-    [SerializeField] private float moveSpeed;       // 移動スピード
-    [SerializeField] private float gravity;         // 重力
+    private float currentMoveSpeed;                     // 現在の移動スピード
+    [SerializeField] private float defaultMoveSpeed;    // 標準の移動スピード
+    [SerializeField] private float gravity;             // 重力
+
+    [Header("しゃがみ設定")]
+    [SerializeField] private float CrouchedSpeed;       // しゃがみ移動スピード
+    [SerializeField] private float defaultControllerHeight;
+    [SerializeField] private float crouchControllerHeight;
+    [SerializeField] private Transform playerCameraTransform;
+    [SerializeField] private float cameraDefaultY;
+    [SerializeField] private float cameraCrouchY;
 
     [Header("参照設定")]
     [SerializeField] private CameraCotroller cameraController;
@@ -25,7 +34,10 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Move();
+        if(Keyboard.current != null)
+        {
+            isCrouch = Keyboard.current.cKey.isPressed;
+        }
 
         bool isMoving = moveInput.sqrMagnitude > 0.01f;
         if(animator != null)
@@ -33,7 +45,40 @@ public class PlayerController : MonoBehaviour
             // Animatorのパラメータを更新
             animator.SetBool("isWalking", isMoving);
 
+            animator.SetBool("isCrouching", isCrouch);
+
         }
+
+        // しゃがみに応じて移動速度を切り替え
+        if (isCrouch == true)
+            currentMoveSpeed = CrouchedSpeed;
+        else
+            currentMoveSpeed = defaultMoveSpeed;
+
+        // 毎フレームしゃがみに応じてコライダーの高さ、カメラの高さを変化させる
+        float targetHeight = isCrouch ? crouchControllerHeight : defaultControllerHeight;
+
+        // 高さに合わせて中心のY座標を変更
+        float targetCenterY = targetHeight / 2f;
+        float targetCameraY = isCrouch ? cameraCrouchY : cameraDefaultY;
+
+        // スムーズに高さを変える
+        characterController.height = Mathf.Lerp(characterController.height, targetHeight, Time.deltaTime * 10f);
+
+        // コライダーの中心も移動
+        Vector3 currentCenter = characterController.center;
+        currentCenter.y = Mathf.Lerp(currentCenter.y, targetCenterY, Time.deltaTime * 10f);
+        characterController.center = currentCenter;
+
+        // カメラのY座標を変化させる
+        if(playerCameraTransform != null)
+        {
+            Vector3 localPos = playerCameraTransform.localPosition;
+            localPos.y = Mathf.Lerp(localPos.y, targetCameraY, Time.deltaTime * 10f);
+            playerCameraTransform.localPosition = localPos;
+        }
+
+        Move();
     }
 
     void OnMove(InputValue value)
@@ -61,7 +106,7 @@ public class PlayerController : MonoBehaviour
         Vector3 moveDirection = (forward * moveInput.y) + (right * moveInput.x);
 
         // CharacterControllerを使って移動
-        characterController.Move(moveDirection * moveSpeed * Time.deltaTime);
+        characterController.Move(moveDirection * currentMoveSpeed * Time.deltaTime);
 
         // 重力の適用
         velocity.y += gravity * Time.deltaTime;
