@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class DoubleDoor : MonoBehaviour, IInteractable
+public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
 {
     [Header("ドアのパーツ")]
     [SerializeField] private Transform leftDoor;
@@ -26,12 +26,17 @@ public class DoubleDoor : MonoBehaviour, IInteractable
 
     // インターフェースの文字表示
     public string InteractMessage => isOpen ? "Close(F)" : "Open(F)";
-
+    public bool IsOpen => isOpen;
     // Fキーで呼ばれる処理
     public void Interact()
     {
         if (isAnimating) return;
         StartCoroutine(ToggleDoor());
+    }
+
+    public void Open()
+    {
+        if (!isOpen && !isAnimating) StartCoroutine(ToggleDoor());
     }
 
     private IEnumerator ToggleDoor()
