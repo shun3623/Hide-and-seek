@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.AI;
 
 public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
 {
@@ -11,6 +12,10 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
     [SerializeField] private float openAngle = 125f;       // 開く角度
     [SerializeField] private float duration = 1f;           // 開閉にかかる時間
 
+    [Header("参照設定")]
+    [SerializeField] private Collider leftDoorCollider;
+    [SerializeField] private Collider rightDoorCollider;
+
     private bool isOpen = false;
     private bool isAnimating = false;
 
@@ -18,8 +23,12 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
     private Quaternion leftClosedRot;
     private Quaternion rightClosedRot;
 
+    private NavMeshObstacle navMeshObstacle;
+
     void Start()
     {
+        navMeshObstacle = GetComponentInParent<NavMeshObstacle>();
+
         if (leftDoor != null) leftClosedRot = leftDoor.localRotation;
         if (rightDoor != null) rightClosedRot = rightDoor.localRotation;
     }
@@ -43,6 +52,11 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
     {
         isAnimating = true;
         isOpen = !isOpen;
+
+        if(isOpen)
+        {
+            if(navMeshObstacle != null) navMeshObstacle.carving = false;
+        }
 
         // 開いたときの目標角度
         Quaternion leftTargetRot = isOpen ? leftClosedRot * Quaternion.Euler(0, openAngle, 0) : leftClosedRot;
@@ -68,6 +82,31 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
         if (leftDoor != null) leftDoor.localRotation = leftTargetRot;
         if (rightDoor != null) rightDoor.localRotation = rightTargetRot;
 
+        if(!isOpen)
+        {
+            if (navMeshObstacle != null) navMeshObstacle.carving = true;
+        }
+
         isAnimating = false;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("トリガーにヒット" + other.gameObject.name + "(タグ:" + other.tag + ")");
+        if (other.CompareTag("Enemy"))
+        {
+            // Enemyとドアの物理衝突判定を無効化する
+            if (leftDoorCollider != null && rightDoorCollider != null)
+            {
+                Collider enemyCollider = other.GetComponent<Collider>();
+                if (enemyCollider != null)
+                {
+                    Physics.IgnoreCollision(leftDoorCollider, enemyCollider, true);
+                    Physics.IgnoreCollision(rightDoorCollider, enemyCollider, true);
+                }
+            }
+
+            Open();
+        }
     }
 }

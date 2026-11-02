@@ -9,10 +9,6 @@ public class EnemyPatrol : MonoBehaviour
     [Header("パトロール設定")]
     public Transform[] patrolPoints;
 
-    [Header("ドア検知")]
-    public Transform rayOrigin;             // レイを飛ばす起点
-    public float rayDistance = 2.0f;        // 届く距離
-
     private int currentPatrolIndex = 0;
     private NavMeshAgent agent;
     private Animator animator;
@@ -31,9 +27,6 @@ public class EnemyPatrol : MonoBehaviour
 
         // 最初のパトロール目標を設定する
         SetNextPatrolDestination();
-
-        // ドアの開閉
-        CheckAndOpenDoor();
     }
 
     void Update()
@@ -60,40 +53,4 @@ public class EnemyPatrol : MonoBehaviour
         currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
     }
 
-    void CheckAndOpenDoor()
-    {
-        if (rayOrigin == null) return;
-
-        Debug.DrawRay(rayOrigin.position, rayOrigin.forward * rayDistance, Color.red);
-
-        RaycastHit hit;
-        if(Physics.Raycast(rayOrigin.position, rayOrigin.forward, out hit, rayDistance))
-        {
-            Debug.Log("レイが当たったもの: " + hit.collider.gameObject.name);
-
-            // hitしたオブジェクトからIInteractableを取得する
-            IDoor door = hit.collider.GetComponent<IDoor>();
-
-            if(door == null)
-            {
-                door = hit.collider.GetComponentInParent<IDoor>();
-            }
-
-            if(door != null)
-            {
-                Debug.Log("IDoorを発見しました！ 状態(IsOpen):" + door.IsOpen);
-
-                // 閉まっているときのみ開けるアクションを実行する
-                if(!door.IsOpen)
-                {
-                    Debug.Log("ドアを開けます");
-                    door.Open();
-                }
-            }
-            else
-            {
-                Debug.Log("当ったものにIDoorがついてません");
-            }
-        }
-    }
 }

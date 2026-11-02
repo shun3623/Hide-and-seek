@@ -22,8 +22,11 @@ public class PlayerInteract : MonoBehaviour
 
         // 毎フレームレイを飛ばして、インタラクト可能なものを見ているかチェック
         Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
-        if(Physics.Raycast(ray, out RaycastHit hit, interactRange))
+        if(Physics.Raycast(ray, out RaycastHit hit, interactRange, ~0, QueryTriggerInteraction.Ignore))
         {
+            // 自分自身やプレイヤーのコライダーは無視する
+            if (hit.collider.gameObject == gameObject) return;
+
             // 共通の親クラス「IInteractable」がついているかチェックする
             IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
             if(interactable != null)
