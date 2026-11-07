@@ -56,8 +56,6 @@ public class Door : MonoBehaviour, IInteractable, IDoor
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("トリガーにヒット" + other.gameObject.name + "(タグ:" + other.tag + ")");
-
         if(other.CompareTag("Enemy"))
         {
             // Enemyとドアの物理衝突判定を無効化する
@@ -69,7 +67,6 @@ public class Door : MonoBehaviour, IInteractable, IDoor
                     Physics.IgnoreCollision(doorCollider, enemyCollider, true);
                 }
             }
-            Debug.Log("敵検知");
             Open();
         }
     }

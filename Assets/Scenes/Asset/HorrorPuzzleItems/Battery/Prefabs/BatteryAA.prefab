@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1164603166913248891}
+  - component: {fileID: 7567315498407757068}
   m_Layer: 0
   m_Name: BatteryAA
   m_TagString: Untagged
@@ -32,6 +33,22 @@ Transform:
   - {fileID: 8471902306587254651}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7567315498407757068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567147022187255751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1218e3e0e673e444e876fb8dc6fc0cef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Battery
+  itemName: Battery
+  maxSpawnCount: 7
+  itemIcon: {fileID: -322222875, guid: 610bbdd083ec2b44c8b0df81e69bb974, type: 3}
+  healBattery: 30
 --- !u!1001 &8221469822224922768
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95,10 +112,41 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce5f5d2fe5375c2459d245aac4542e03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9008357107391343024}
   m_SourcePrefab: {fileID: 100100000, guid: ce5f5d2fe5375c2459d245aac4542e03, type: 3}
 --- !u!4 &8471902306587254651 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ce5f5d2fe5375c2459d245aac4542e03, type: 3}
   m_PrefabInstance: {fileID: 8221469822224922768}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &9140599631560984001 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ce5f5d2fe5375c2459d245aac4542e03, type: 3}
+  m_PrefabInstance: {fileID: 8221469822224922768}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &9008357107391343024
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9140599631560984001}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.009528372
+  m_Height: 0.07116412
+  m_Direction: 1
+  m_Center: {x: 9.313226e-10, y: 0.0090197995, z: -9.313226e-10}

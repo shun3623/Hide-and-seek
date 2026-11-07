@@ -92,7 +92,6 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("トリガーにヒット" + other.gameObject.name + "(タグ:" + other.tag + ")");
         if (other.CompareTag("Enemy"))
         {
             // Enemyとドアの物理衝突判定を無効化する
