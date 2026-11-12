@@ -17,8 +17,8 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private List<InventorySlot> slots = new List<InventorySlot>();
 
     [Header("選択中の枠の見た目設定")]
-    [SerializeField] private Color normalColor = Color.white;        // 通常時の枠の色
-    [SerializeField] private Color selectColor = Color.yellow;      // 選択時の枠の色
+    [SerializeField] private Color normalColor;        // 通常時の枠の色
+    [SerializeField] private Color selectColor;      // 選択時の枠の色
 
     // 現在インベントリに入っているアイテムデータのリスト
     private List<InventoryItemData> heldItems = new List<InventoryItemData>();
@@ -178,5 +178,39 @@ public class InventoryManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    // 指定した名前のアイテムを持っているかチェックする関数
+    public bool HasItem(string itemName)
+    {
+        return heldItems.Exists(x => x.itemPrefabRaf != null && x.itemPrefabRaf.ItemName == itemName);
+    }
+
+    // 指定したアイテムを消費する関数
+    public bool ConsumeItem(string itemName)
+    {
+        InventoryItemData targetData = heldItems.Find(x => x.itemPrefabRaf != null && x.itemPrefabRaf.ItemName == itemName);
+
+        if(targetData != null)
+        {
+            targetData.count--;
+
+            // 個数が0になったらインベントリから削除
+            if(targetData.count <= 0)
+            {
+                heldItems.Remove(targetData);
+
+                // 選択インデックスが範囲外にならないように調整
+                if (selectedSlotIndex >= heldItems.Count && heldItems.Count > 0)
+                    selectedSlotIndex = heldItems.Count - 1;
+            }
+
+            RefreshUI();
+            UpdateHighlight();
+            return true;
+        }
+
+        // 持っていなかった場合
+        return false;
     }
 }
