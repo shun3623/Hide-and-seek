@@ -10,7 +10,7 @@ public class Closet : MonoBehaviour, IInteractable
         
     }
 
-    public string InteractMessage => isOpen ? "Close(F)" : "Open(F)";
+    public string InteractMessage => isOpen ? "•Â‚¶‚é(F)" : "ŠJ‚­(F)";
     public void Interact()
     {
         InteractCloset();

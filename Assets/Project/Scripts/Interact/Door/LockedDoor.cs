@@ -17,9 +17,9 @@ public class LockedDoor : MonoBehaviour, IInteractable, IDoor
             // インベントリを探して鍵を持っているか確認
             InventoryManager inventory = FindFirstObjectByType<InventoryManager>();
             if (inventory != null && inventory.HasItem(NeedKeyName))
-                return $"[F] Open (need Key)";
+                return $"[F] 開く (鍵消費)";
             else
-                return $"LokedDoor(need to Key)";
+                return $"鍵がかかっている(要: {NeedKeyName})";
         }
     }
 

@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("ŽQÆÝ’è")]
     [SerializeField] private CameraCotroller cameraController;
+    [SerializeField] AudioSource audioSource;
 
     private Vector3 velocity;
 
@@ -36,7 +37,7 @@ public class PlayerController : MonoBehaviour
     {
         if(Keyboard.current != null)
         {
-            isCrouch = Keyboard.current.cKey.isPressed;
+            isCrouch = Keyboard.current.spaceKey.isPressed;
         }
 
         bool isMoving = moveInput.sqrMagnitude > 0.01f;

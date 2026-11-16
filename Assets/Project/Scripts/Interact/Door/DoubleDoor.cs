@@ -34,7 +34,7 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
     }
 
     // インターフェースの文字表示
-    public string InteractMessage => isOpen ? "Close(F)" : "Open(F)";
+    public string InteractMessage => isOpen ? "閉じる(F)" : "開く(F)";
     public bool IsOpen => isOpen;
     // Fキーで呼ばれる処理
     public void Interact()

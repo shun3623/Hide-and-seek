@@ -45,9 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1218e3e0e673e444e876fb8dc6fc0cef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Battery
-  itemName: Battery
+  itemName: "\u96FB\u6C60"
   maxSpawnCount: 7
-  itemIcon: {fileID: -322222875, guid: 610bbdd083ec2b44c8b0df81e69bb974, type: 3}
+  itemIcon: {fileID: 21300000, guid: 258b2879d3bdc1b428009397e2dda85f, type: 3}
+  isUsableFromInventory: 1
   healBattery: 30
 --- !u!1001 &8221469822224922768
 PrefabInstance:

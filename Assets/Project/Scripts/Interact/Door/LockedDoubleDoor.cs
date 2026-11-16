@@ -35,9 +35,9 @@ public class LockedDoubleDoor : MonoBehaviour, IInteractable, IDoor
             // インベントリを探して鍵を持っているか確認
             InventoryManager inventory = FindFirstObjectByType<InventoryManager>();
             if (inventory != null && inventory.HasItem(NeedKeyName))
-                return $"[F] Open (need Key)";
+                return $"[F] 開く ({NeedKeyName}消費)";
             else
-                return $"LockedDoor(need to Key)";
+                return $"鍵がかかっている(要: {NeedKeyName})";
 
         }
     }

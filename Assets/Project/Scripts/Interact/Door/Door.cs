@@ -18,7 +18,7 @@ public class Door : MonoBehaviour, IInteractable, IDoor
 
     // インターフェースで決めたプロパティを実装
     // 閉まっていたら「開ける」、開いていたら「閉める」を切り替える
-    public string InteractMessage => isOpen ? "Close(F)" : "Open(F)";
+    public string InteractMessage => isOpen ? "閉じる(F)" : "開く(F)";
     public bool IsOpen => isOpen;
 
     public void Interact()

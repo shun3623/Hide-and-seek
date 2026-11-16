@@ -110,6 +110,9 @@ public class InventoryManager : MonoBehaviour
             // アイテムの Use() を実行
             if(targetData != null && targetData.itemPrefabRaf != null)
             {
+                // インベントリから手動使用できないアイテムを弾く
+                if (!targetData.itemPrefabRaf.IsUsableFromInventory) return;
+
                 Debug.Log($"{targetData.itemPrefabRaf.ItemName} を使用");
 
                 // アイテムの Use() を実行

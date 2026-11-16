@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Key : ItemBase, IInteractable
 {
-    public string InteractMessage => $"[F] {ItemName}Take";
+    public string InteractMessage => $"[F] アイテム:{ItemName} 拾う";
 
     public void Interact()
     {
@@ -21,10 +21,5 @@ public class Key : ItemBase, IInteractable
             // 取得したらワールド上の鍵を消す
             if (success) gameObject.SetActive(false);
         }
-    }
-
-    public override void Use()
-    {
-        
     }
 }

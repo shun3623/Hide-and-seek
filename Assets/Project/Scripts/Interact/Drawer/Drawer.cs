@@ -21,7 +21,7 @@ public class Drawer : MonoBehaviour, IInteractable
         openPosition = closedPosition + openOffset;
     }
 
-    public string InteractMessage => isOpen ? "Close(F)" : "Open(F)";
+    public string InteractMessage => isOpen ? "•Â‚¶‚é(F)" : "ŠJ‚­(F)";
 
     public void Interact()
     {

@@ -45,9 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdbe99b042809d640b98ab0d54ecd46e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key
-  itemName: UniversalKey
+  itemName: "\u4E07\u80FD\u9375"
   maxSpawnCount: 2
-  itemIcon: {fileID: 1027698577, guid: 431b9d456450b7546bb9c5be2b0b1454, type: 3}
+  itemIcon: {fileID: 21300000, guid: 13c925c9c6716194f9fe832914b37154, type: 3}
+  isUsableFromInventory: 0
 --- !u!1001 &3445352998849130559
 PrefabInstance:
   m_ObjectHideFlags: 0

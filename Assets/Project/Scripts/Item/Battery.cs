@@ -4,7 +4,7 @@ public class Battery : ItemBase, IInteractable
 {
     [SerializeField] private int healBattery = 30;
 
-    public string InteractMessage => $"[F] {ItemName}Take";
+    public string InteractMessage => $"[F] ƒAƒCƒeƒ€:{ItemName} E‚¤";
 
     public void Interact()
     {
