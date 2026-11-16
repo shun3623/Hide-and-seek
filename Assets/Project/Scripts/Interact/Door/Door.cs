@@ -1,32 +1,15 @@
 using UnityEngine;
-using UnityEngine.AI;
 
-public class Door : MonoBehaviour, IInteractable, IDoor
+public class Door : DoorBase
 {
     [SerializeField] Animator animator = default;
     [SerializeField] private Collider doorCollider;
-    public bool isOpen = default;
-
-    private NavMeshObstacle navMeshObstacle;
-
-    void Start()
-    {
-        navMeshObstacle = GetComponentInParent<NavMeshObstacle>();
-        if (navMeshObstacle == null)
-            navMeshObstacle = GetComponentInParent<NavMeshObstacle>();
-    }
 
     // インターフェースで決めたプロパティを実装
     // 閉まっていたら「開ける」、開いていたら「閉める」を切り替える
-    public string InteractMessage => isOpen ? "閉じる(F)" : "開く(F)";
-    public bool IsOpen => isOpen;
+    public override string InteractMessage => isOpen ? "閉じる(F)" : "開く(F)";
 
-    public void Interact()
-    {
-        InteractDoor();
-    }
-
-    public void InteractDoor()
+    public override void Interact()
     {
         if (!isOpen)
             Open();
@@ -34,14 +17,13 @@ public class Door : MonoBehaviour, IInteractable, IDoor
             Close();
     }
 
-    public void Open()
+    public override void Open()
     {
         if (isOpen) return;
         isOpen = true;
         animator.Play("Open");
 
-        if (navMeshObstacle != null) navMeshObstacle.carving = false;
-
+        PlayOpenSoundAndNotify();
     }
 
     public void Close()
@@ -50,8 +32,7 @@ public class Door : MonoBehaviour, IInteractable, IDoor
         isOpen = false;
         animator.Play("Close");
 
-        if (navMeshObstacle != null) navMeshObstacle.carving = true;
-
+        PlayCloseSoundAndNotify();
     }
 
     private void OnTriggerEnter(Collider other)

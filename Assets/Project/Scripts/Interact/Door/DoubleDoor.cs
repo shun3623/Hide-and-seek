@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.AI;
 
-public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
+public class DoubleDoor : DoorBase
 {
     [Header("ドアのパーツ")]
     [SerializeField] private Transform leftDoor;
@@ -16,34 +15,30 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
     [SerializeField] private Collider leftDoorCollider;
     [SerializeField] private Collider rightDoorCollider;
 
-    private bool isOpen = false;
     private bool isAnimating = false;
 
     // 閉まっているときの初期角度を保存
     private Quaternion leftClosedRot;
     private Quaternion rightClosedRot;
 
-    private NavMeshObstacle navMeshObstacle;
-
-    void Start()
+    protected override void Start()
     {
-        navMeshObstacle = GetComponentInParent<NavMeshObstacle>();
+        base.Start();
 
         if (leftDoor != null) leftClosedRot = leftDoor.localRotation;
         if (rightDoor != null) rightClosedRot = rightDoor.localRotation;
     }
 
     // インターフェースの文字表示
-    public string InteractMessage => isOpen ? "閉じる(F)" : "開く(F)";
-    public bool IsOpen => isOpen;
+    public override string InteractMessage => isOpen ? "閉じる(F)" : "開く(F)";
     // Fキーで呼ばれる処理
-    public void Interact()
+    public override void Interact()
     {
         if (isAnimating) return;
         StartCoroutine(ToggleDoor());
     }
 
-    public void Open()
+    public override void Open()
     {
         if (!isOpen && !isAnimating) StartCoroutine(ToggleDoor());
     }
@@ -55,7 +50,7 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
 
         if(isOpen)
         {
-            if(navMeshObstacle != null) navMeshObstacle.carving = false;
+            PlayOpenSoundAndNotify();
         }
 
         // 開いたときの目標角度
@@ -84,7 +79,7 @@ public class DoubleDoor : MonoBehaviour, IInteractable, IDoor
 
         if(!isOpen)
         {
-            if (navMeshObstacle != null) navMeshObstacle.carving = true;
+            PlayCloseSoundAndNotify();
         }
 
         isAnimating = false;

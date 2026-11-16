@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     private CharacterController characterController;
     private Vector2 moveInput;
     private bool isCrouch;
+    private float stepTimer = 0f;
 
     [Header("移動設定")]
     private float currentMoveSpeed;                     // 現在の移動スピード
@@ -25,12 +26,24 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private CameraCotroller cameraController;
     [SerializeField] AudioSource audioSource;
 
+    [Header("足音・ステルス設定")]
+    [SerializeField] private AudioClip footstepClip;
+    [SerializeField] private float walkStepInterval = 0.5f;     // 歩行時の足音の間隔
+    [SerializeField] private float walkSoundRange = 10f;        // 歩行時に手kに聞こえる範囲
+
     private Vector3 velocity;
 
     void Start()
     {
         animator = GetComponent<Animator>();
         characterController = GetComponent<CharacterController>();
+
+        // 足音用のAudioSource初期設定
+        if(audioSource != null && footstepClip != null)
+        {
+            audioSource.clip = footstepClip;
+            audioSource.loop = true;
+        }
     }
 
     void Update()
@@ -80,6 +93,7 @@ public class PlayerController : MonoBehaviour
         }
 
         Move();
+        HandleFootsteps(isMoving);
     }
 
     void OnMove(InputValue value)
@@ -112,5 +126,36 @@ public class PlayerController : MonoBehaviour
         // 重力の適用
         velocity.y += gravity * Time.deltaTime;
         characterController.Move(velocity * Time.deltaTime);
+    }
+
+    // 足音を制御する関数
+    private void HandleFootsteps(bool isMoving)
+    {
+        // 動いていない場合またはしゃがみ中はタイマーをリセット
+        if (!isMoving || !characterController.isGrounded || isCrouch)
+        {    
+            stepTimer = 0f;
+
+            // 足音を止める
+            if (audioSource != null && audioSource.isPlaying)
+                audioSource.Stop();
+
+            return;
+        }
+
+        // 歩いている間、まだ音が鳴っていなければ足音再生
+        if (audioSource != null && footstepClip != null && !audioSource.isPlaying)
+            audioSource.Play();
+
+        // 動いている間はタイマーを進める
+        stepTimer += Time.deltaTime;
+
+        if(stepTimer >= walkStepInterval)
+        {
+            stepTimer = 0f;
+
+            // 敵に音の位置と範囲を伝える
+            SoundManager.EmitSound(transform.position, walkSoundRange);
+        }
     }
 }
