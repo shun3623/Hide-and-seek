@@ -24,12 +24,17 @@ public class ItemSpawner : MonoBehaviour
         // 登録されているすべてのアイテムプレハブをループして処理
         foreach(GameObject prefab in itemPrefabs)
         {
-            // プレハブから ItemBase コンポーネントを取り出す
-            ItemBase itemBase = prefab.GetComponent<ItemBase>();
-            if (itemBase == null) continue;
+            int countToSpawn = 0;
 
-            // ItamBase で設定されている最大スポーン数を取得
-            int countToSpawn = itemBase.MaxSpawnCount;
+            // インベントリアイテムかチェック
+            if (prefab.TryGetComponent<ItemBase>(out ItemBase itemBase))
+                countToSpawn = itemBase.MaxSpawnCount;
+            // そうでなければLootItemかチェック
+            else if (prefab.TryGetComponent<LootItem>(out LootItem lootItem))
+                countToSpawn = lootItem.MaxSpawnCount;
+            else
+                // どちらでもなければスキップ
+                continue;
 
             // 指定された個数分だけ生成
             for(int i = 0; i < countToSpawn; i++)

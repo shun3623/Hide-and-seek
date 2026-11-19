@@ -1,8 +1,7 @@
 using System.Collections;
-using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 
-public class LockedDoubleDoor : MonoBehaviour, IInteractable, IDoor
+public class LockedDoubleDoor : DoorBase
 {
     [Header("ドアのパーツ")]
     [SerializeField] private Transform leftDoor;
@@ -12,21 +11,19 @@ public class LockedDoubleDoor : MonoBehaviour, IInteractable, IDoor
     [Header("開閉設定")]
     [SerializeField] private float openAngle = 125f;       // 開く角度
     [SerializeField] private float duration = 1f;           // 開閉にかかる時間
-
-    private bool isOpen = false;
     private bool isAnimating = false;
 
     // 閉まっているときの初期角度を保存
     private Quaternion leftClosedRot;
     private Quaternion rightClosedRot;
 
-    void Start()
+    protected override void Start()
     {
         if (leftDoor != null) leftClosedRot = leftDoor.localRotation;
         if (rightDoor != null) rightClosedRot = rightDoor.localRotation;
     }
 
-    public string InteractMessage
+    public override string InteractMessage
     {
         get
         {
@@ -42,9 +39,7 @@ public class LockedDoubleDoor : MonoBehaviour, IInteractable, IDoor
         }
     }
 
-    public bool IsOpen => isOpen;
-
-    public void Interact()
+    public override void Interact()
     {
         if (isAnimating) return;
 
@@ -62,7 +57,7 @@ public class LockedDoubleDoor : MonoBehaviour, IInteractable, IDoor
 
     }
 
-    public void Open()
+    public override void Open()
     {
         if (!isOpen && !isAnimating) StartCoroutine(ToggleDoor());
     }
@@ -71,6 +66,8 @@ public class LockedDoubleDoor : MonoBehaviour, IInteractable, IDoor
     {
         isAnimating = true;
         isOpen = !isOpen;
+
+        PlayOpenSoundAndNotify();
 
         // 開いたときの目標角度
         Quaternion leftTargetRot = isOpen ? leftClosedRot * Quaternion.Euler(0, openAngle, 0) : leftClosedRot;

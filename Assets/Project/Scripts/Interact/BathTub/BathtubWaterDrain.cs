@@ -11,6 +11,11 @@ public class BathtubWaterDrain : MonoBehaviour, IInteractable
     [Header("ÉAÉCÉeÉÄ")]
     [SerializeField] private GameObject hiddenItem;
 
+    [Header("âπê›íË")]
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] private AudioClip BustubSE;
+    [SerializeField] private float BusSoundRange = 10f;
+
     private bool isDrained = false;
 
     public string InteractMessage
@@ -31,6 +36,8 @@ public class BathtubWaterDrain : MonoBehaviour, IInteractable
     {
         isDrained = true;
         // êÖî≤Ç´SE
+        audioSource.PlayOneShot(BustubSE);
+        SoundManager.EmitSound(transform.position, BusSoundRange);
 
         Vector3 startPos = waterPlane.transform.position;
         Vector3 endPos = new Vector3(startPos.x, targetY, startPos.z);

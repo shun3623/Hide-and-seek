@@ -7,6 +7,11 @@ public class Drawer : MonoBehaviour, IInteractable
     [SerializeField] private Vector3 openOffset = new Vector3(0, 0, 0.4f);  // ŠJ‚­‚Æ‚«‚É“®‚­—Ê
     [SerializeField] private float duration = 0.6f;                         // ŠJ•Â‚É‚©‚©‚éŠÔ
 
+    [Header("‰¹İ’è")]
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] private AudioClip DrawerSE;
+    [SerializeField] private float DrawerSoundRange = 3f;
+
     private bool isOpen = false;
     private bool isAnimating = false;
 
@@ -27,6 +32,8 @@ public class Drawer : MonoBehaviour, IInteractable
     {
         if (isAnimating) return;
         StartCoroutine(ToggleDrawer());
+        audioSource.PlayOneShot(DrawerSE);
+        SoundManager.EmitSound(transform.position, DrawerSoundRange);
     }
     
     private IEnumerator ToggleDrawer()

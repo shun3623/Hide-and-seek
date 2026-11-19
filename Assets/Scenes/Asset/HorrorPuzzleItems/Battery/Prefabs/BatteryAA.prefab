@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Battery
   itemName: "\u96FB\u6C60"
-  maxSpawnCount: 7
+  maxSpawnCount: 15
   itemIcon: {fileID: 21300000, guid: 258b2879d3bdc1b428009397e2dda85f, type: 3}
   isUsableFromInventory: 1
   healBattery: 30

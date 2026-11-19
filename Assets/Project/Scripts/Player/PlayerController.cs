@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float cameraCrouchY;
 
     [Header("参照設定")]
-    [SerializeField] private CameraCotroller cameraController;
+    [SerializeField] private CameraController cameraController;
     [SerializeField] AudioSource audioSource;
 
     [Header("足音・ステルス設定")]

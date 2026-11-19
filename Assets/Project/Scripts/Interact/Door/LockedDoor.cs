@@ -1,14 +1,12 @@
 using UnityEngine;
 
-public class LockedDoor : MonoBehaviour, IInteractable, IDoor
+public class LockedDoor : DoorBase
 {
     [Header("Settings")]
     [SerializeField] private string NeedKeyName;
     [SerializeField]Animator animator = default;
 
-    public bool isOpen = default;
-
-    public string InteractMessage
+    public override string InteractMessage
     {
         get
         {
@@ -23,9 +21,7 @@ public class LockedDoor : MonoBehaviour, IInteractable, IDoor
         }
     }
 
-    public bool IsOpen => isOpen;
-
-    public void Interact()
+    public override void Interact()
     {
         if (isOpen) return;
 
@@ -40,15 +36,12 @@ public class LockedDoor : MonoBehaviour, IInteractable, IDoor
                 Open();
             }
         }
-        else
-        {
-
-        }
     }
 
-    public void Open()
+    public override void Open()
     {
         isOpen = true;
         animator.Play("Open");
+        PlayOpenSoundAndNotify();
     }
 }

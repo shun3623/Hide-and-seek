@@ -3,7 +3,10 @@ using UnityEngine;
 public class CabinetDoor : MonoBehaviour, IInteractable
 {
     [SerializeField] Animator animator = default;
-
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] private AudioClip CabinetOpen;
+    [SerializeField] private AudioClip CabinetClose;
+    [SerializeField] private float CabinetSoundRange = 3f;
     public bool isOpen = default;
 
 
@@ -31,12 +34,16 @@ public class CabinetDoor : MonoBehaviour, IInteractable
     {
         isOpen = true;
         animator.Play("CabinetDoorOpen");
+        audioSource.PlayOneShot(CabinetOpen);
+        SoundManager.EmitSound(transform.position, CabinetSoundRange);
     }
 
     public void Close()
     {
         isOpen = false;
         animator.Play("CabinetDoorClose");
+        audioSource.PlayOneShot(CabinetClose);
+        SoundManager.EmitSound(transform.position, CabinetSoundRange);
     }
 
 }

@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3529814002726503099}
+  - component: {fileID: 7822986867341013218}
   m_Layer: 0
   m_Name: Gem_Yellow
   m_TagString: Untagged
@@ -23,20 +24,39 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1501433250573881312}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.005, y: 0.005, z: 0.005}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5676810058298678947}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7822986867341013218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501433250573881312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dc59bc6f874dba4cbc2352b097890fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootItem
+  lootName: "\u30B8\u30A7\u30E0(\u9EC4)"
+  ItemValue: 3000
+  maxSpawnCount: 4
+  CollectSE: {fileID: 8300000, guid: 66927348f1ffa104ca785449d9b335eb, type: 3}
+  SoundRange: 0
+  volume: 1
 --- !u!1001 &5278972850969819464
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 3529814002726503099}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 11325f8951580b6408ba381320c84660, type: 3}
@@ -96,7 +116,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 11325f8951580b6408ba381320c84660, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: aedb89c5a6043854fb79da4a479a32c7, type: 2}
     - target: {fileID: 919132149155446097, guid: 11325f8951580b6408ba381320c84660, type: 3}
@@ -104,7 +124,41 @@ PrefabInstance:
       value: Gem
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 11325f8951580b6408ba381320c84660, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4355883435814205044}
   m_SourcePrefab: {fileID: 100100000, guid: 11325f8951580b6408ba381320c84660, type: 3}
+--- !u!1 &5009062746469270553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 11325f8951580b6408ba381320c84660, type: 3}
+  m_PrefabInstance: {fileID: 5278972850969819464}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &4355883435814205044
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5009062746469270553}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.0592722
+  m_Height: 0.0406878
+  m_Direction: 1
+  m_Center: {x: 0.00005451031, y: 0.029656101, z: -0.01674019}
 --- !u!4 &5676810058298678947 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 11325f8951580b6408ba381320c84660, type: 3}
