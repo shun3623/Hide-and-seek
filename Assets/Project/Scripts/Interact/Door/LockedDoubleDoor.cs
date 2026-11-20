@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class LockedDoubleDoor : DoorBase
 {
+    [Header("クリア条件")]
+    [SerializeField] private bool isExitDoor = false;   // 出口のドアかどうか
+
     [Header("ドアのパーツ")]
     [SerializeField] private Transform leftDoor;
     [SerializeField] private Transform rightDoor;
@@ -41,20 +44,23 @@ public class LockedDoubleDoor : DoorBase
 
     public override void Interact()
     {
-        if (isAnimating) return;
+        if (isAnimating || isOpen) return;
 
         // シーン内のインベントリマネジャーを探す
         InventoryManager inventory = FindFirstObjectByType<InventoryManager>();
-        if(inventory != null)
+        if (inventory == null || !inventory.HasItem(NeedKeyName)) return;
+
+        // 玄関ドアなら、鍵を消費する前に GameManager に開いていいか聞く
+        if(isExitDoor && GameManager.Instance != null)
         {
-            // インベントリ内にこのドアに必要な鍵が入っているか確認
-            if(inventory.HasItem(NeedKeyName))
-            {
-                inventory.ConsumeItem(NeedKeyName);
-                StartCoroutine(ToggleDoor());
-            }
+            if (!GameManager.Instance.CanOpenExitDoor()) return;        
         }
 
+        inventory.ConsumeItem(NeedKeyName);
+        StartCoroutine(ToggleDoor());
+
+        if (isExitDoor && GameManager.Instance != null)
+            GameManager.Instance.TryClearGame();
     }
 
     public override void Open()

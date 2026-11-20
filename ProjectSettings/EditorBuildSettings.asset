@@ -6,11 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Project/Scenes/TitleScene.unity
+    guid: 83b78956cb2b3c04396b635a7886690b
+  - enabled: 1
     path: Assets/Project/Scenes/GameScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/Project/Scenes/GameOverScene.unity
     guid: b08eb719ce8716e4d965d28a5a5020bc
+  - enabled: 1
+    path: Assets/Project/Scenes/GameClearScene.unity
+    guid: fbe5f28bb9e0e0141a65153e1b329822
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
