@@ -1,7 +1,7 @@
 using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,10 +14,15 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string failedSceneName;
 
     [Header("クリア条件・案内UI設定")]
-    [SerializeField] private int clearMoneyThreshold = 30000;
+    [SerializeField] private int clearMoneyThreshold;
     [SerializeField] private TextMeshProUGUI statusMessageText;
     [SerializeField] private float messageDuration = 2.5f;
 
+    [Header("制限時間設定")]
+    [SerializeField] private float TimeLimit = 180f;
+    [SerializeField] private TextMeshProUGUI timerText;
+
+    private float remainingTime;
     private bool isGameEnbled = false;      // ゲームオーバー・クリアの二重発火防止
     private Coroutine messageCoroutine;
 
@@ -33,14 +38,51 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    public void RegisterTimerText(TextMeshProUGUI text)
+    {
+        timerText = text;
+        UpdateTimerUI();
+    }
+
+    public void RegisterStatusMessageText(TextMeshProUGUI text)
+    {
+        statusMessageText = text;
+        if(statusMessageText != null)
+        {
+            statusMessageText.text = "";
+        }
+    }
+
     void Start()
     {
-        
+        remainingTime = TimeLimit;
+        UpdateTimerUI();
     }
 
     void Update()
     {
-        
+        if (isGameEnbled) return;
+
+        remainingTime -= Time.deltaTime;
+        if(remainingTime <= 0f)
+        {
+            remainingTime = 0f;
+            UpdateTimerUI();
+            TriggerGameOver();
+            return;
+        }
+
+        UpdateTimerUI();
+    }
+
+    private void UpdateTimerUI()
+    {
+        if (timerText == null) return;
+
+        int totalSeconds = Mathf.CeilToInt(remainingTime);
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+        timerText.text = $"就業時間残り {minutes:00}:{seconds:00}";
     }
 
     public void AddMoney(int amount)
@@ -70,7 +112,6 @@ public class GameManager : MonoBehaviour
 
         if (CurrentMoney >= clearMoneyThreshold)
             TriggerGameClear();
-
     }
 
     public void TriggerGameClear()
@@ -86,11 +127,14 @@ public class GameManager : MonoBehaviour
 
     public void TriggerGameOver()
     {
+        if (isGameEnbled) return;
+        isGameEnbled = true;
+
         string targetScene = string.IsNullOrEmpty(failedSceneName) ? "GameOverScene" : failedSceneName;
 
         if(SceneFader.Instance != null)
         {
-            SceneFader.Instance.FadeToScene(targetScene, Color.red, 3.0f);
+            SceneFader.Instance.FadeToScene(targetScene, Color.red, 3.5f);
         }
     }
 
@@ -124,9 +168,11 @@ public class GameManager : MonoBehaviour
 
     // ゲームの初期化
     public void ResetGameState()
-    {
+    {        
+        remainingTime = TimeLimit;
         CurrentMoney = 0;
         isGameEnbled = false;
         messageCoroutine = null;
+        UpdateTimerUI();
     }
 }

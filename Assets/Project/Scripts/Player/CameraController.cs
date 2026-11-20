@@ -73,8 +73,12 @@ public class CameraController : MonoBehaviour
     // 敵に捕まった時のカメラシェイク演出
     private IEnumerator JumpscareRoutine(Transform enemyTransform)
     {
+        // フェード演出
+        if (GameManager.Instance != null)
+            GameManager.Instance.TriggerGameOver();
+
         // 効果音の再生
-        if(!hasPlayfailedSE)
+        if (!hasPlayfailedSE)
         {
             hasPlayfailedSE = true;
             if (audioSource != null && failedSE != null) 
@@ -119,9 +123,5 @@ public class CameraController : MonoBehaviour
 
             cameraTransform.localPosition = originalPos;
         }
-
-        // フェード演出
-        if (GameManager.Instance != null)
-            GameManager.Instance.TriggerGameOver();
     }
 }
